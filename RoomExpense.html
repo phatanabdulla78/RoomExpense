@@ -318,17 +318,8 @@ body .dashboard .cycles{order:7!important}
 .transfer strong{display:block;min-width:84px;text-align:right;font-variant-numeric:tabular-nums lining-nums}
 .cyclecard b{white-space:nowrap!important;font-size:12px!important}
 
-.vachead{display:flex;align-items:center;gap:8px}.vachead .btn{padding:6px 11px;font-size:12.5px;min-height:0}
-#vacForm{display:grid;gap:8px}
-#vacForm label{font-size:12px;font-weight:750;margin-top:5px}
-#vacForm input,#vacForm select{width:100%;min-height:44px;border:1px solid #d9e3f0;border-radius:10px;padding:10px 12px;background:#f9fbfe;color:#1e2d43;font:inherit}
-#vacForm input:focus,#vacForm select:focus{outline:3px solid #2457a622;border-color:#2457a6}
-#vacForm input,#vacForm select{border-color:var(--line);background:var(--panel2);color:var(--ink)}
-#vacForm input:focus,#vacForm select:focus{outline:3px solid #0F357626;border-color:var(--accent)}
 
-.addbar{display:flex!important;gap:10px}.addbar #addExpenseBar{flex:1 1 0;min-width:0;width:auto!important}.addbar #addVacBar{flex:0 0 auto;width:auto!important;min-height:48px;padding:0 16px;font-weight:700;border-radius:14px}
 
-.addbar #addExpenseBar,.addbar #addVacBar{flex:1 1 0!important;min-width:0;width:auto!important;min-height:52px;padding:0 10px;font-size:15px;font-weight:750;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent)!important;color:#fff!important;border:0!important;box-shadow:0 5px 13px #0F357626}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head>
 <body data-theme="studio" class="studio">
@@ -341,13 +332,13 @@ body .dashboard .cycles{order:7!important}
 <section class="panel members"><div class="panelhead"><div><h2>Member balances</h2><p>Paid amount versus attendance-adjusted share · tap a member</p></div><span class="tag" id="shareTag">Daily split</span></div><div id="members" class="memberslist"></div><div class="memberdetail" id="memberDetail"></div></section>
 <section class="panel report"><div class="panelhead"><div><h2>Member report</h2><p>Spent, fair share and what each person pays or receives</p></div><span class="tag" id="reportTag">Daily split</span></div><div class="repwrap"><table class="reptable"><thead><tr><th scope="col">Member</th><th scope="col">Spent</th><th scope="col">Share</th><th scope="col">Pay / Receive</th></tr></thead><tbody id="reportRows"></tbody><tfoot id="reportFoot"></tfoot></table></div><div class="reptotals" id="reportTotals"></div></section>
 <section class="panel transfers"><div class="panelhead"><div><h2>Who pays whom</h2><p>Suggested transfers to balance the selected period</p></div><button class="btn" id="copyTransfers" title="Copy suggested transfers">Copy</button></div><div class="transferlist" id="transfers"></div><p class="note" id="transferNote">Transfer suggestions are calculated, not confirmation of payment.</p></section>
-<section class="panel vacations"><div class="panelhead"><div><h2>Vacation & attendance</h2><p>Daily shares automatically exclude members on vacation.</p></div><div class="vachead"><span class="tag" id="vacationTag">Checking</span><button class="btn" id="addVacBtn" type="button">+ Add vacation</button></div></div><div id="vacationNotice" class="vacationnotice" role="status"></div><div id="vacationRows"></div></section>
+<section class="panel vacations"><div class="panelhead"><div><h2>Vacation & attendance</h2><p>Daily shares automatically exclude members on vacation.</p></div><span class="tag" id="vacationTag">Checking</span></div><div id="vacationNotice" class="vacationnotice" role="status"></div><div id="vacationRows"></div></section>
 <section class="panel ledger"><div class="panelhead"><div><h2 id="ledgerTitle">Daily expense ledger</h2><p id="ledgerSub">Original amounts from the selected cycle</p></div><div class="tabletools"><label class="check"><input type="checkbox" id="onlyEntries"> Entries only</label></div></div><div id="tableWrap" class="tablewrap"></div><p class="note" id="ledgerNote"></p></section>
 <section class="panel cycles"><div class="panelhead"><div><h2>All 12 expense cycles</h2><p>10th of each month → 9th of the next · select any cycle</p></div><button class="btn" id="yearBtn">Annual view</button></div><div class="cyclecards" id="cycleCards"></div></section>
 </div></main>
 <footer class="sourcebar sync-footer" aria-label="Data synchronization"><div class="source-left" role="status" aria-live="polite"><span class="dot" id="sourceDot"></span><span id="sourceText"></span></div><div class="source-right"><span id="updated" aria-live="polite">Not yet synchronized · KD</span></div></footer>
 <div class="credit">Developed by Ubaid</div>
-<div class="addbar"><button class="btn primary" id="addExpenseBar" type="button"><span class="icon" data-icon="plus"></span>Add expense</button><button class="btn" id="addVacBar" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>Add vacation</button></div>
+<div class="addbar"><button class="btn primary" id="addExpenseBar" type="button"><span class="icon" data-icon="plus"></span>Add expense</button></div>
 </div><div class="toast" id="toast" role="status"></div>
 <div class="modal-backdrop" id="expenseModal" hidden>
   <section class="expense-modal" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle">
@@ -361,20 +352,6 @@ body .dashboard .cycles{order:7!important}
       <label class="rememberpin"><input type="checkbox" id="rememberPin"> Remember PIN on this device</label>
       <div class="modal-actions"><button class="btn" id="cancelExpense" type="button">Cancel</button><button class="btn primary" id="saveExpense" type="submit">Save expense</button></div>
       <p class="modal-error" id="expenseError" role="alert" hidden></p>
-    </form>
-  </section>
-</div>
-<div class="modal-backdrop" id="vacModal" hidden>
-  <section class="expense-modal" role="dialog" aria-modal="true" aria-labelledby="vacModalTitle">
-    <div class="modal-head"><div><h2 id="vacModalTitle">Add vacation</h2><p>Add a vacation period to the Vacations tab in Google Sheets. The member is not charged a share while away.</p></div><button class="modal-close" id="closeVac" type="button" aria-label="Close">×</button></div>
-    <form id="vacForm">
-      <label for="vacMember">Member</label><select id="vacMember" required></select>
-      <label for="vacFrom">First day away</label><input id="vacFrom" type="date" required>
-      <label for="vacReturn">Return date (present again)</label><input id="vacReturn" type="date">
-      <p class="modal-hint">Leave the return date empty if it is not known yet. The return date counts as a present day.</p>
-      <label for="vacPin">PIN</label><input id="vacPin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" pattern="\d{4}" placeholder="4-digit PIN" required>
-      <div class="modal-actions"><button class="btn" id="cancelVac" type="button">Cancel</button><button class="btn primary" id="saveVac" type="submit">Save vacation</button></div>
-      <p class="modal-error" id="vacError" role="alert" hidden></p>
     </form>
   </section>
 </div>
@@ -535,32 +512,5 @@ $('expenseForm').addEventListener('submit',async e=>{
 async function refresh(quiet){if(loading)return;loading=true;sourceError='';sourceDisplay();try{const [expenseResult,vacResult]=await Promise.allSettled([Promise.all(SNAPSHOT.map(c=>googleQuery(c))),googleQuery({name:'Vacations',range:'A1:C'},parseVacations)]);if(expenseResult.status==='fulfilled'){actual=expenseResult.value;data=actual;live=true;sourceTime=new Date();sourceError='';}else sourceError=expenseResult.reason?.message||'Live expense request failed';if(vacResult.status==='fulfilled'){vacations=vacResult.value;vacationReady=true;vacationTime=new Date();vacationError='';}else vacationError=vacResult.reason?.message||'Check that the Vacations tab exists and is public to viewers.';if(quiet!==true)toast(!sourceError&&!vacationError?'Expenses and vacations refreshed':sourceError?'Live expense refresh unavailable':'Expenses refreshed · vacation register needs attention');}finally{loading=false;render();}}
 $('cycleSelect').addEventListener('change',e=>setCycle(Number(e.target.value)));$('prev').addEventListener('click',()=>setCycle(selected===0?-1:selected-1));$('next').addEventListener('click',()=>setCycle(selected+1));$('yearBtn').addEventListener('click',()=>{setCycle(-1);window.scrollTo({top:0,behavior:'smooth'});});$('cycleCards').addEventListener('click',e=>{const b=e.target.closest('[data-cycle]');if(b){setCycle(Number(b.dataset.cycle));window.scrollTo({top:0,behavior:'smooth'});}});function selectMember(e){const b=e.target.closest('[data-member]');if(!b)return;const i=Number(b.dataset.member);focusedMember=focusedMember===i?null:i;renderMembers(activeStats());if(e.currentTarget===$('legend'))$('members').closest('.panel').scrollIntoView({behavior:'smooth',block:'nearest'});}$('members').addEventListener('click',selectMember);$('legend').addEventListener('click',selectMember);$('onlyEntries').addEventListener('change',()=>renderLedger(activeStats()));$('copyTransfers').addEventListener('click',()=>{const s=activeStats();if(provisional()||s.blockedDays)return;const title=selected<0?'Annual 2027':data[selected].name;const lines=[`Monthly Expenses | ${title}`,`Total: ${fmt(s.total)} KD`,...s.names.map((n,i)=>`${n}: share ${fmt(s.shares[i])} KD · ${s.awayDays[i]} days away`),'Suggested transfers:',...s.moves.map(m=>`${m.from} → ${m.to}: ${fmt(m.amount)} KD`),s.moves.length?'Suggested settlement only.':s.entries?'No transfer needed.':'No recorded entries.'];copyText(lines.join('\n'));});$('refresh').addEventListener('click',refresh);document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[el.dataset.icon]}</svg>`;});render();refresh();setInterval(()=>{if(!document.hidden)refresh(true)},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!sourceTime||Date.now()-sourceTime.getTime()>20000))refresh(true)});
 
-function vacJsonp(payload){return new Promise((resolve,reject)=>{
-  const callback='__vacWriteCallback'+(++requestNo),script=document.createElement('script');let finished=false;
-  const cleanup=()=>{clearTimeout(timer);script.remove();delete window[callback]};
-  const done=(err,r)=>{if(finished)return;finished=true;cleanup();err?reject(err):resolve(r)};
-  window[callback]=r=>{if(r?.status==='ok')done(null,r);else done(Error(r?.message||'Google Sheets could not save this vacation.'))};
-  const params=new URLSearchParams({...payload,action:'addVacation',callback,_ts:String(Date.now())});script.src=WRITE_ENDPOINT+'?'+params.toString();script.onerror=()=>done(Error('Could not reach the Google Sheets write service.'));
-  const timer=setTimeout(()=>done(Error('Saving timed out. Refresh to check whether it was saved.')),15000);document.head.appendChild(script);
-});}
-function openVacModal(){
-  $('vacMember').innerHTML=SNAPSHOT[0].members.map(n=>`<option value="${safe(n)}">${safe(n)}</option>`).join('');
-  const t=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kuwait',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-  $('vacFrom').value=t;$('vacReturn').value='';{let sp=null;try{sp=localStorage.getItem('rePin')}catch(e){}$('vacPin').value=sp||'';}
-  $('vacError').hidden=true;$('vacModal').hidden=false;
-}
-function closeVacModal(){$('vacModal').hidden=true}
-$('addVacBtn').addEventListener('click',openVacModal);$('addVacBar').addEventListener('click',openVacModal);$('closeVac').addEventListener('click',closeVacModal);$('cancelVac').addEventListener('click',closeVacModal);
-$('vacModal').addEventListener('click',e=>{if(e.target===$('vacModal'))closeVacModal()});
-$('vacForm').addEventListener('submit',async e=>{
-  e.preventDefault();const b=$('saveVac'),err=$('vacError');err.hidden=true;
-  const payload={member:$('vacMember').value,from:$('vacFrom').value,returnDate:$('vacReturn').value,pin:$('vacPin').value};
-  if(!payload.member||!payload.from){err.textContent='Choose a member and the first day away.';err.hidden=false;return;}
-  if(payload.returnDate&&payload.returnDate<=payload.from){err.textContent='Return date must be after the first day away.';err.hidden=false;return;}
-  b.disabled=true;b.textContent='Saving…';
-  try{await vacJsonp(payload);closeVacModal();toast('Vacation saved to Google Sheets');await refresh();}
-  catch(ex){if(/pin/i.test(ex.message||'')){try{localStorage.removeItem('rePin')}catch(x){}}err.textContent=ex.message||'Unable to save vacation.';err.hidden=false;}
-  finally{b.disabled=false;b.textContent='Save vacation';}
-});
 </script>
 </body></html>
